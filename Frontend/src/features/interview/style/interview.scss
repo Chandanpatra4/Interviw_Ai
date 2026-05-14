@@ -1,0 +1,439 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap");
+
+.interview-page {
+	--surface: #0d1626;
+	--surface-soft: #1a2440;
+	--border: #22314c;
+	--text: #f2f5ff;
+	--muted: #8f9cb7;
+	--accent: #ff2a7a;
+	--accent-strong: #ff0f68;
+	--blue-soft: #357efd;
+
+	width: 100%;
+	min-height: 100vh;
+	padding: 2.5rem 1rem;
+	display: flex;
+	justify-content: center;
+	align-items: flex-start;
+	position: relative;
+	overflow: hidden;
+	font-family: "Sora", "Trebuchet MS", sans-serif;
+	background:
+		radial-gradient(circle at 8% 10%, rgba(34, 88, 200, 0.3), transparent 28%),
+		radial-gradient(circle at 88% 12%, rgba(255, 42, 122, 0.2), transparent 26%),
+		linear-gradient(180deg, #050a15 0%, #081021 55%, #040a14 100%);
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 1.25rem;
+		border: 1px solid rgba(74, 95, 133, 0.22);
+		border-radius: 1.35rem;
+		pointer-events: none;
+	}
+}
+
+.interview-layout {
+	width: min(1280px, 100%);
+	min-height: calc(100vh - 5rem);
+	border: 1px solid var(--border);
+	border-radius: 1.25rem;
+	overflow: hidden;
+	display: grid;
+	grid-template-columns: minmax(200px, 260px) 1fr minmax(240px, 310px);
+	background: linear-gradient(180deg, rgba(15, 24, 43, 0.96) 0%, rgba(8, 15, 29, 0.96) 100%);
+	box-shadow: 0 25px 65px rgba(0, 0, 0, 0.45);
+	z-index: 1;
+}
+
+.interview-sidebar,
+.interview-content,
+.skills-panel {
+	min-height: 100%;
+}
+
+.interview-sidebar,
+.skills-panel {
+	padding: 1.25rem 1rem;
+}
+
+.interview-sidebar {
+	border-right: 1px solid rgba(87, 107, 145, 0.35);
+	display: flex;
+	flex-direction: column;
+	gap: 0.65rem;
+}
+
+.sidebar-sections {
+	display: flex;
+	flex-direction: column;
+	gap: 0.65rem;
+}
+
+.section-button {
+	width: 100%;
+	border: 1px solid transparent;
+	border-radius: 0.7rem;
+	background: transparent;
+	color: var(--text);
+	text-align: left;
+	font: inherit;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.7rem 0.8rem;
+	cursor: pointer;
+	transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+
+	span {
+		font-weight: 600;
+	}
+
+	small {
+		color: #a8b9d8;
+		font-size: 0.76rem;
+		border: 1px solid rgba(141, 165, 204, 0.4);
+		padding: 0.2rem 0.45rem;
+		border-radius: 999px;
+	}
+
+	&:hover {
+		border-color: rgba(93, 127, 186, 0.45);
+		background: rgba(31, 47, 79, 0.42);
+	}
+
+	&.active {
+		border-color: rgba(255, 42, 122, 0.65);
+		background: rgba(255, 42, 122, 0.12);
+		transform: translateX(2px);
+	}
+}
+
+.download-resume-button {
+	margin-top: auto;
+	width: 100%;
+	border: 1px solid rgba(255, 42, 122, 0.55);
+	border-radius: 0.85rem;
+	padding: 0.85rem 1rem;
+	background: linear-gradient(95deg, rgba(255, 42, 122, 0.18) 0%, rgba(255, 15, 104, 0.22) 100%);
+	color: #fff2f8;
+	font: inherit;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: transform 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+
+	&:hover {
+		transform: translateY(-2px);
+		filter: brightness(1.06);
+		border-color: rgba(255, 42, 122, 0.8);
+	}
+}
+
+.interview-content {
+	padding: 1.3rem 1.5rem;
+	border-right: 1px solid rgba(87, 107, 145, 0.35);
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.content-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: flex-start;
+	gap: 1rem;
+
+	h1 {
+		font-size: clamp(1.2rem, 2vw, 1.85rem);
+		letter-spacing: -0.02em;
+		color: var(--text);
+		margin-top: 0.15rem;
+	}
+}
+
+.qa-dropdown {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.7rem 0.8rem;
+	border: 1px solid rgba(87, 107, 145, 0.35);
+	border-radius: 0.75rem;
+	background: rgba(23, 33, 54, 0.48);
+
+	label {
+		color: #d4e1fb;
+		font-size: 0.86rem;
+		font-weight: 600;
+	}
+
+	select {
+		border: 1px solid rgba(93, 127, 186, 0.45);
+		background: #111b2f;
+		color: #eaf2ff;
+		border-radius: 0.55rem;
+		padding: 0.4rem 0.7rem;
+		font: inherit;
+		font-size: 0.86rem;
+		outline: none;
+
+		&:focus {
+			border-color: rgba(255, 42, 122, 0.75);
+			box-shadow: 0 0 0 3px rgba(255, 42, 122, 0.14);
+		}
+	}
+}
+
+.eyebrow {
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	font-size: 0.68rem;
+	color: #8aa8dd;
+	font-weight: 700;
+}
+
+.content-meta {
+	margin-top: 0.5rem;
+	color: var(--muted);
+	font-size: 0.88rem;
+
+	span {
+		color: #d2def8;
+	}
+}
+
+.match-score {
+	border: 1px solid rgba(255, 42, 122, 0.45);
+	background: rgba(255, 42, 122, 0.12);
+	border-radius: 0.75rem;
+	padding: 0.55rem 0.75rem;
+	text-align: right;
+	min-width: 120px;
+
+	p {
+		color: #ffafcb;
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.07em;
+		font-weight: 700;
+	}
+
+	strong {
+		display: block;
+		margin-top: 0.25rem;
+		color: #ffffff;
+		font-size: 1.5rem;
+		line-height: 1;
+	}
+}
+
+.content-body {
+	display: flex;
+	flex-direction: column;
+	gap: 0.95rem;
+	overflow: auto;
+	padding-right: 0.2rem;
+}
+
+.question-card,
+.roadmap-card {
+	border: 1px solid rgba(78, 102, 146, 0.38);
+	border-radius: 0.9rem;
+	background: rgba(27, 38, 63, 0.5);
+	padding: 1rem 1rem 0.95rem;
+	color: #dbe6ff;
+
+	h3 {
+		color: #ffffff;
+		font-size: 1.02rem;
+		line-height: 1.45;
+		margin-bottom: 0.75rem;
+		font-weight: 600;
+	}
+
+	p {
+		color: #b8c8e7;
+		line-height: 1.55;
+		font-size: 0.92rem;
+		margin-top: 0.5rem;
+	}
+
+	strong {
+		color: #eaf1ff;
+	}
+}
+
+.question-number,
+.roadmap-day {
+	color: #8eb5ff;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font-size: 0.72rem;
+	font-weight: 700;
+	margin-bottom: 0.45rem;
+}
+
+.roadmap-card {
+	ul {
+		margin-top: 0.3rem;
+		padding-left: 1rem;
+		display: grid;
+		gap: 0.4rem;
+	}
+
+	li {
+		color: #c8d6f3;
+		line-height: 1.5;
+		font-size: 0.91rem;
+	}
+}
+
+.skills-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+
+	.match-score {
+		text-align: left;
+		width: 100%;
+	}
+
+	h2 {
+		color: var(--text);
+		font-size: 1.2rem;
+	}
+}
+
+.skill-chip-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+}
+
+.skill-chip {
+	border-radius: 999px;
+	padding: 0.38rem 0.75rem;
+	border: 1px solid rgba(176, 198, 233, 0.4);
+	color: #d9e5ff;
+	font-size: 0.78rem;
+	line-height: 1.2;
+	background: rgba(21, 31, 50, 0.6);
+}
+
+.severity-high {
+	border-color: rgba(255, 42, 122, 0.7);
+	background: rgba(255, 42, 122, 0.13);
+	color: #ff9fc1;
+}
+
+.severity-medium {
+	border-color: rgba(253, 169, 53, 0.68);
+	background: rgba(253, 169, 53, 0.14);
+	color: #ffd299;
+}
+
+.severity-low {
+	border-color: rgba(53, 126, 253, 0.62);
+	background: rgba(53, 126, 253, 0.12);
+	color: #a8caff;
+}
+
+.panel-note {
+	margin-top: auto;
+	border: 1px solid rgba(53, 126, 253, 0.35);
+	background: rgba(33, 92, 202, 0.18);
+	border-radius: 0.65rem;
+	padding: 0.85rem;
+
+	p {
+		color: #b2cbf7;
+		font-size: 0.9rem;
+		line-height: 1.5;
+	}
+
+	strong {
+		color: #e8f2ff;
+	}
+}
+
+@media (max-width: 1080px) {
+	.interview-layout {
+		grid-template-columns: minmax(200px, 235px) 1fr;
+		grid-template-rows: auto auto;
+	}
+
+	.skills-panel {
+		grid-column: 1 / -1;
+		border-top: 1px solid rgba(87, 107, 145, 0.35);
+		min-height: auto;
+	}
+
+	.interview-content {
+		border-right: none;
+	}
+
+	.panel-note {
+		margin-top: 0.3rem;
+	}
+}
+
+@media (max-width: 760px) {
+	.interview-page {
+		padding: 1.3rem 0.7rem;
+	}
+
+	.interview-layout {
+		grid-template-columns: 1fr;
+		min-height: auto;
+	}
+
+	.interview-sidebar,
+	.interview-content,
+	.skills-panel {
+		border: none;
+		border-bottom: 1px solid rgba(87, 107, 145, 0.35);
+	}
+
+	.interview-sidebar {
+		flex-direction: row;
+		overflow-x: auto;
+		flex-wrap: wrap;
+	}
+
+	.sidebar-sections {
+		flex-direction: row;
+		gap: 0.65rem;
+	}
+
+	.section-button {
+		min-width: 185px;
+	}
+
+	.download-resume-button {
+		margin-top: 0;
+		min-width: 185px;
+	}
+
+	.content-header {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.qa-dropdown {
+		flex-direction: column;
+		align-items: flex-start;
+
+		select {
+			width: 100%;
+		}
+	}
+
+	.match-score {
+		text-align: left;
+	}
+}
